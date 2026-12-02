@@ -1,6 +1,4 @@
 <resources>
-    <string name="about">About</string>
-    <string name="accent">Accent colour</string>
     <string name="accent_blue">Blue</string>
     <string name="accent_green">Green</string>
     <string name="accent_lime">Lime</string>
@@ -15,14 +13,11 @@
     <string name="cancel">Cancel</string>
     <string name="close">Close</string>
     <string name="done">Done</string>
-    <string name="privacy">Privacy policy</string>
     <string name="settings">Settings</string>
-    <string name="themes">Themes</string>
     <string name="theme_black">Black</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_light">Light</string>
     <string name="theme_system">System</string>
-    <string name="version_title">Version</string>
     <string name="app_name">Inicio</string>
     <string name="all_apps">All apps</string>
     <string name="app_info">App info</string>
@@ -52,7 +47,6 @@
     <string name="uninstall">Uninstall</string>
     <string name="use_wallpaper">Use the phone\'s wallpaper</string>
     <string name="wallpaper_change">Change wallpaper</string>
-    <string name="mcp_settings_hint">Controlled from Arka: turning it on, allowing it locally and creating tokens.</string>
     <string name="privacy_text">Inicio has no ads or analytics. It only reads the list of apps that can be opened; the dock and hidden apps are kept on this phone, out of cloud backups. Only if you turn on MCP Mode can the AI you connect with a token see that list and, with a read-and-write token, change the dock through the relay. It never opens or uninstalls apps by itself.</string>
     <string name="mcp_title">MCP mode</string>
     <string name="mcp_online">Connected to the internet</string>
@@ -104,12 +98,10 @@
     <string name="cat_system">System settings</string>
     <string name="cat_system_hint">Opens the phone\'s settings</string>
     <string name="cat_wallpaper_hint">The background of your home screen</string>
-    <string name="cat_themes_hint">System, light, dark, black and accent colour</string>
     <string name="cat_home_hint">Clock and date, wallpaper, default and welcome</string>
     <string name="cat_drawer_hint">Columns, family first, recent and hidden apps</string>
     <string name="cat_today">Today</string>
     <string name="cat_today_hint">Edit this view: cards and their order</string>
-    <string name="cat_about_hint">Version and privacy policy</string>
     <string name="style">Design</string>
     <string name="style_classic">Classic</string>
     <string name="style_list">List</string>

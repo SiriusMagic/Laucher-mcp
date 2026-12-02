@@ -19,3 +19,12 @@ Reglas:
 
 
 «Editar inicio» (0.7.0): `data/EditMode.kt` (pura: `IconShape` y `Pinch`, el pellizco con dos dedos), `ui/screens/EditHome.kt` (`pinchIn`, el inicio en pequeño y los cuatro botones) y `EditSheets.kt` (Widgets y Estilo de iconos). La forma de los iconos la aplica `Platform.icon` recortando las capas del icono adaptable; llega a todas las pantallas por `LocalIconShape`.
+
+## Ajustes compartidos (módulo `familia/`)
+`android/familia` trae los Ajustes que toda la familia copia de Stone: Temas y personalización (`LookPage`: vista previa,
+tema, acento con «Mío», tamaño de letra, icono), Pantalla inmersiva, Idioma, Modo MCP, Opiniones y sugerencias (con
+«Agitar para reportar» y captura) y «Sobre Inicio». El tema de la app lo envuelve con `FamiliaHost` y le pasa sus colores;
+Ajustes pinta `FamiliaSettingsRows` y abre `FamiliaPageScreen`. **El original vive aquí**: cada cambio se hace en
+`android/familia` y se copia a todas las apps con `python3 tools/sync_familia.py` (`--check` dice cuáles están
+desactualizadas). Sus pruebas (reglas y capturas de las páginas) corren con `:app:testDebugUnitTest`. Contrato:
+`FAMILIA.md` §11.

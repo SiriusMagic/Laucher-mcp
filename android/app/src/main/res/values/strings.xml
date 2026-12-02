@@ -1,6 +1,4 @@
 <resources>
-    <string name="about">Acerca de</string>
-    <string name="accent">Color de acento</string>
     <string name="accent_blue">Azul</string>
     <string name="accent_green">Verde</string>
     <string name="accent_lime">Lima</string>
@@ -15,14 +13,11 @@
     <string name="cancel">Cancelar</string>
     <string name="close">Cerrar</string>
     <string name="done">Hecho</string>
-    <string name="privacy">Política de privacidad</string>
     <string name="settings">Ajustes</string>
-    <string name="themes">Temas</string>
     <string name="theme_black">Negro</string>
     <string name="theme_dark">Oscuro</string>
     <string name="theme_light">Claro</string>
     <string name="theme_system">Sistema</string>
-    <string name="version_title">Versión</string>
     <string name="app_name">Inicio</string>
     <string name="all_apps">Todas las apps</string>
     <string name="app_info">Información de la app</string>
@@ -52,7 +47,6 @@
     <string name="uninstall">Desinstalar</string>
     <string name="use_wallpaper">Usar el fondo de pantalla del teléfono</string>
     <string name="wallpaper_change">Cambiar fondo de pantalla</string>
-    <string name="mcp_settings_hint">Lo controla Arka: activarlo, permitirlo en local y crear tokens.</string>
     <string name="privacy_text">Inicio no tiene anuncios ni estadísticas. Solo lee la lista de apps que se pueden abrir; el dock y las apps ocultas se guardan en este teléfono, fuera de las copias en la nube. Solo si activas el Modo MCP, la IA que conectes con un token puede ver esa lista y, si el token es de lectura y escritura, cambiar el dock a través del relay. Nunca abre ni desinstala apps por su cuenta.</string>
     <string name="mcp_title">Modo MCP</string>
     <string name="mcp_online">Conectado a internet</string>
@@ -104,12 +98,10 @@
     <string name="cat_system">Configuración del sistema</string>
     <string name="cat_system_hint">Abre los ajustes del teléfono</string>
     <string name="cat_wallpaper_hint">El fondo de tu pantalla de inicio</string>
-    <string name="cat_themes_hint">Sistema, claro, oscuro, negro y color de acento</string>
     <string name="cat_home_hint">Reloj y fecha, fondo, predeterminada y bienvenida</string>
     <string name="cat_drawer_hint">Columnas, familia primero, recientes y apps ocultas</string>
     <string name="cat_today">Hoy</string>
     <string name="cat_today_hint">Editar esta vista: tarjetas y su orden</string>
-    <string name="cat_about_hint">Versión y política de privacidad</string>
     <string name="style">Diseño</string>
     <string name="style_classic">Clásico</string>
     <string name="style_list">Lista</string>

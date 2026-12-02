@@ -32,9 +32,13 @@ import com.zirakusa.launcher.ui.theme.HomeTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.zirakusa.familia.Languages
 
 /** The home app: reads the phone's apps (again when one is installed or removed), opens them and does what the screens ask. */
 class MainActivity : ComponentActivity() {
+    /** Ajustes › Idioma (family module, as in Stone). */
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Languages.wrap(newBase))
+
     private lateinit var state: HomeState
     private val role = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { checkDefault() }
     private val packages = object : BroadcastReceiver() {

@@ -46,6 +46,7 @@ Ser encontrada no enciende nada. El módulo es el prefijo de sus herramientas (`
 - Ajustes tipados sobre `KeyValues` (mapa en pruebas, preferencias en la app).
 - Capturas con Roborazzi en `ScreenshotsTest` (fecha y hora fijas).
 - Texto visible en `values` (español) y `values-en`. Colores desde el objeto de colores del tema.
+- Los Ajustes comunes salen del módulo `familia` (§11); nunca se copian a mano.
 - Pantallas de unas 150 líneas como mucho.
 
 ## 5. Privacidad
@@ -125,3 +126,31 @@ Reglas:
 - Llamar, enviar y fotografiar **siempre** terminan en un toque de la persona.
 - El Asistente lee los resúmenes de §7 para responder («¿qué tiempo hace?», «¿qué tengo hoy?»).
 - Si una app aún no acepta una orden, el Asistente la abre y sigue: nada se rompe con versiones viejas.
+
+## 11. Ajustes compartidos (módulo `familia`)
+Todas las apps (también Tienda) llevan los mismos Ajustes de Stone, con el **mismo código**: el módulo Gradle
+`android/familia` (paquete `com.zirakusa.familia`). El original vive aquí, en Inicio (`android/familia`), y se copia a
+cada app con `python3 tools/sync_familia.py` (`--check` dice cuáles están desactualizadas; con nombres de repo, solo esas).
+**Nunca se edita la copia de otra app.**
+
+| En Ajustes | Qué es |
+|---|---|
+| Personalización › **Temas y personalización** | Página propia: vista previa, el tema de la app (`ThemeChoices`), su acento más **«Mío»** (paleta y mezclador de Stone, `AccentChoices`), **tamaño de letra**, icono y «Restablecer personalización» (`LookPage`). |
+| Personalización › **Pantalla inmersiva** | Oculta las barras del sistema en toda la app (apagada de fábrica). |
+| Personalización › **Idioma** | Los idiomas que la app trae completos (es y en; Calculadora, los seis). `Languages.wrap` en `attachBaseContext`. |
+| Sistema › **Modo MCP** | Estado y abre Arka (§3). Tienda no lo tiene. |
+| Ayuda › **Opiniones y sugerencias** | Formulario de Stone (reportar, sugerir, opinar, capturas) y **Agitar para reportar** (encendido de fábrica; abre «Reportar error» con la captura). Nada se envía solo. |
+| Ayuda › **Sobre \<App\>** | Icono, versión, Calificarnos (GitHub), privacidad (el texto de la app + el común), términos y licencias. |
+
+Cómo se conecta una app:
+1. `include(":familia")` y `implementation(project(":familia"))` (lo hace el script; las pruebas del módulo corren con
+   `:app:testDebugUnitTest`).
+2. El tema de la app envuelve su contenido con `FamiliaHost(FamiliaApp(nombre, versión, repo, privacidad), FamiliaColors(…))`
+   y llama a `Familia.loadOnce`. Sus colores de acento pasan por `Familia.accent / onAccent / deep` («Mío»).
+3. `MainActivity.attachBaseContext` usa `Languages.wrap`.
+4. Ajustes pinta `FamiliaSettingsRows({ page = it }, FamiliaMcp(…))` y, con una página abierta, `FamiliaPageScreen` con
+   `LookPage` (las piezas propias de la app van en sus huecos).
+5. Una pantalla donde agitar no debe abrir nada (una alarma sonando) implementa `FamiliaQuiet`.
+- Los ajustes compartidos viven en las preferencias `familia` (fuera de copias, como todo). La captura de «Agitar para
+  reportar» queda en la caché de la app (las 5 últimas) y solo sale si la persona comparte el reporte.
+
