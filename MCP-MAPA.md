@@ -48,6 +48,10 @@ token de lectura y escritura). Al hacer una, se quita de aquí: aparece sola en 
 | Arka | «Node»: mover, renombrar, añadir, activar o borrar nodos | ➖ a propósito: solo cambia el dibujo del mapa en el teléfono, no lo que Lucía hace |
 | Arka | «Rellenado» mientras carga (Limitado con tu API / Ilimitado local) | ➖ a propósito: se enciende en Ajustes; lo que rellena pasa por herramientas que ya existen (`rec_transcribe`, `metadata_fetch_lyrics`, `metadata_suggest_tags_many`) |
 | Arka | Historial de fallos y archivos `.newfuncion` | ➖ a propósito: solo dentro del teléfono (Arka y Descargas/model); lo que la persona dijo no sale por MCP |
+| Arka | «Ilimitado (API)» y servidor propio (OpenAI‑compatible, solo https) | ➖ a propósito: es un ajuste del «Rellenado»; la clave se guarda cifrada y nunca sale por MCP |
+| Arka | MCP › Puertos: puertos abiertos del teléfono y su riesgo | ➖ a propósito: solo dentro del teléfono; decir qué puertos hay abiertos ayudaría a quien ataca |
+| Todas | Historial de accesos del Modo MCP (quién intentó entrar) | ➖ a propósito: sale solo a Arka por el canal con firma (`access_log`, `FAMILIA.md` §3); quien entra por MCP no debe poder leerlo |
+| Stone, Stone Video | «Solo Hub»: con «Redireccionar a Hub», el puerto local solo responde al relay | ➖ a propósito: protección del puerto, no una acción; se enciende con «Redireccionar a Hub» |
 | Stone | Portadas que falten, en lote (para «Rellenado») | `metadata_suggest_tags_many` con `fields=cover` (ampliar en Stone; hoy solo `metadata_update` una a una) |
 | Stone Video | Subtítulos escritos con Whisper (para «Rellenado») | `<id>.transcripts` como Grabadora y su Modo MCP (Arka ya escribe SRT en `TranscribeService`) |
 | Brújula | Estado de la calibración (precisión del sensor) | `compass_calibration` |

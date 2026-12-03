@@ -30,6 +30,13 @@ Ser encontrada no enciende nada. El módulo es el prefijo de sus herramientas (`
   `checkSignatures` en el proveedor): `link` (el enlace del hub, solo con el enlace público encendido), `connect` /
   `disconnect` (enciende o apaga el enlace público; el toque en Arka es el consentimiento), `status` (`remote`,
   `state`) y `tool` (una petición JSON-RPC para Lucía, en el teléfono).
+- **Historial de accesos** (`mcp/AccessLog.kt`): cada petición por el relay (dirección que vio Cloudflare, respuesta,
+  «tools/call nombre») y cada llamada de otra app al canal (`phone`, el id de la app; 403 si no es de la familia). Nunca
+  el token, los argumentos ni la respuesta. Las últimas 200, en el teléfono (`mcp_access`, fuera de copias). Solo Arka
+  lo lee, por el canal con firma: `access_log` → `{"v":1,"log":[{at,via,from,status,what}]}`; lo muestra en
+  Arka › MCP › Puertos y avisa si una dirección insiste. No es herramienta MCP a propósito: quien entra no debe leerlo.
+- **Puertos:** ninguna app abre uno, salvo Stone (8765) y Stone Video (8766), solo en 127.0.0.1. Con «Redireccionar a
+  Hub» encendido, esos puertos solo responden al relay (el hub); una petición directa recibe 403 «solo Hub» y se anota.
 - Apagado de fábrica. Mismo relay público de Stone (WebSocket saliente, solo https/wss); un id de dispositivo por app.
 - Un solo token por app, el de Arka: prefijo propio de 3 letras + 256 bits, cifrado con el Keystore (`SecretBox`). Al
   actualizar se conserva el de «Redireccionar a Hub» (el enlace del hub sigue valiendo); los LLM/Hub de antes se borran.
