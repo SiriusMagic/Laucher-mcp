@@ -44,6 +44,8 @@ token de lectura y escritura). Al hacer una, se quita de aquí: aparece sola en 
 |---|---|---|
 | Brújula | Guardar la ubicación actual como punto con nombre | ➖ a propósito: el Modo MCP de Brújula es solo de lectura (su `CLAUDE.md`); se guarda en el teléfono con un toque |
 | Brújula | Borrar un punto | ➖ a propósito: solo lectura por MCP; se quita en el teléfono |
+| Arka | Burbuja flotante (escuchar sin abrir la app) | ➖ a propósito: es la forma de hablarle a Lucía, no una función que otra IA deba usar; se enciende en Ajustes |
+| Arka | «Node»: mover, renombrar, añadir, activar o borrar nodos | ➖ a propósito: solo cambia el dibujo del mapa en el teléfono, no lo que Lucía hace |
 | Brújula | Estado de la calibración (precisión del sensor) | `compass_calibration` |
 | Brújula | Ajustes: rumbos de 8 o 16 puntos, norte magnético o verdadero | `compass_settings` / `compass_settings_set*` |
 | Calculadora | Funciones científicas sueltas (sen, cos, tan, ln, log, x!) | `calc_scientific` (hoy solo dentro de `calc_evaluate`) |
