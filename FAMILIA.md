@@ -37,7 +37,8 @@ Ser encontrada no enciende nada. El módulo es el prefijo de sus herramientas (`
 - Herramientas: nombres `<modulo>_<verbo>`, argumentos con esquema estricto (`additionalProperties: false`), errores
   con código en `structuredContent.error.code`: `BAD_ARGUMENT`, `NOT_FOUND`, `READ_ONLY`, `UNKNOWN_TOOL` y los propios.
   Las que cambian algo no se listan a un token de solo lectura (los permisos de cada IA se ponen en el hub).
-- Cada herramienta lleva prueba en `McpTest`: lista, llamada correcta, argumentos malos y «no encontrado».
+- Cada herramienta lleva prueba en `McpTest`: lista, llamada correcta, argumentos malos y «no encontrado»; y su intención
+  en Arka (§13, [`MCP-MAPA.md`](MCP-MAPA.md)).
 - Un ajuste de privacidad propio de una app (p. ej. Grabadora › «Dejar que la IA escuche las grabaciones») vive en
   sus Ajustes, nunca en Arka.
 
@@ -173,3 +174,15 @@ Ninguna app de la familia tiene modelos, proveedores ni claves propios: piden el
   sale si cambia cantidades, unidades o marcadores `{…}`, o si añade números (`TextIntegrity`).
 - **La app** muestra una vista previa y solo cambia su contenido cuando la persona acepta. Registros: solo ids,
   operación, tamaños, estado, motor y tiempos; nunca el texto.
+
+## 13. Cada función, su herramienta y su intención
+- **Toda función nueva de una app llega con su herramienta MCP** (`<modulo>_<verbo>`, con su prueba en `McpTest`: lista,
+  llamada correcta, argumentos malos y «no encontrado») **y su intención en Arka** (una `Skill` en `FamilySkills` o
+  `MoreSkills`, una frase en `Examples.tools` y su línea en `AllToolsTest`), en la misma tanda de trabajo.
+- Si una función no debe tenerla (la IA nunca hace fotos, ni graba, ni marca, ni envía sin un toque…), se escribe el
+  motivo en [`MCP-MAPA.md`](MCP-MAPA.md). Una herramienta pensada solo para otra IA (leer por id, audio por partes)
+  se anota en `NOT_FOR_VOICE` de `tools/mcp_map.py`.
+- Lo que cambia algo pide token de lectura y escritura (`READ_ONLY` si no) y, por voz, Lucía pregunta antes (`confirm`).
+- Tras cada versión: `python3 tools/mcp_map.py` (reescribe el mapa) y `python3 tools/mcp_map.py --check` (falla si
+  alguna herramienta no tiene intención). En el mapa, la tabla «Funciones de cada pantalla que aún no tienen
+  herramienta» es la lista de trabajo: al hacer una, se quita de ahí.

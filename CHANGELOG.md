@@ -1,3 +1,11 @@
+# Sin publicar
+
+- **Mapa MCP de la familia** (`MCP-MAPA.md`, generado con `python3 tools/mcp_map.py`): cada app con sus herramientas,
+  si cambian algo y la intención de Arka que las usa; `--check` falla si alguna queda sin intención. Incluye, escrita a
+  mano, la lista de funciones de cada pantalla que aún no tienen herramienta (Brújula, Calculadora, Cámara, Reloj…).
+- **Nueva regla en `FAMILIA.md` §13:** toda función nueva llega con su herramienta MCP y su intención en Arka, o con
+  el motivo de no tenerla. También anotada en el `CLAUDE.md` de cada app.
+
 # Inicio 0.9.0
 
 - **Ajustes de Stone, compartidos por toda la familia** (módulo `familia`, el mismo código en todas las apps): Ajustes
