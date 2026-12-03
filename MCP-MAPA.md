@@ -53,6 +53,8 @@ token de lectura y escritura). Al hacer una, se quita de aquí: aparece sola en 
 | Arka | MCP › Puertos › Apps y protocolos: por app de la familia (y Arka), sus entradas (relay wss, puerto local http, `content://` con firma, componentes abiertos), permisos delicados y avisos (firma, http sin cifrar, depuración, copias) | ➖ a propósito: es el mapa de por dónde entrar a cada app; por MCP ayudaría a quien ataca. Por voz: «revisa la seguridad» |
 | Arka | MCP › Puertos › Errores de Arka (las últimas 5 veces que se cerró sola, «Copiar para enviar») | ➖ a propósito: solo dentro del teléfono; un error puede llevar trazas de la app y solo sale si la persona lo copia |
 | Arka | Chat en dos: «Asistente» (solo las reglas de Lucía) y «Modelo» (solo el modelo), cada uno con su historial; barra con «+», el modelo que responde (elegible si hay varios), micrófono y enviar | ➖ a propósito: es la forma de hablarle a Lucía en la pantalla, no una función que otra IA deba usar |
+| Redes | Latencia de red › «Agregar nuevo» host, «Editar lista» (quitar, ordenar) | ➖ a propósito: la IA nunca manda una dirección a Redes (su `CLAUDE.md`); solo la persona escribe hosts en el teléfono. `network_latency` lee sus resultados |
+| Redes | Hoja «Probando velocidad de Internet…» (gráfico en vivo, ✕ para detener) | ➖ a propósito: es cómo se ve `network_speed_test` en la pantalla; sus resultados ya salen por `network_speed_history` |
 | Todas | Historial de accesos del Modo MCP (quién intentó entrar) | ➖ a propósito: sale solo a Arka por el canal con firma (`access_log`, `FAMILIA.md` §3); quien entra por MCP no debe poder leerlo |
 | Stone, Stone Video | «Solo Hub»: con «Redireccionar a Hub», el puerto local solo responde al relay | ➖ a propósito: protección del puerto, no una acción; se enciende con «Redireccionar a Hub» |
 | Stone | Portadas que falten, en lote (para «Rellenado») | `metadata_suggest_tags_many` con `fields=cover` (ampliar en Stone; hoy solo `metadata_update` una a una) |
@@ -254,7 +256,7 @@ borrar una grabación solo se hace en el teléfono (no hay `rec_delete`).
 | Herramienta | Tipo | Intención en Arka | Qué hace |
 |---|---|---|---|
 | `network_channel_health` | lee | ✅ Salud del canal · «cuál es el mejor canal para mi router» | «Salud del canal»: every usual Wi‑Fi channel of a band with how many networks use it, how busy it is (load 0–100) and its grade… |
-| `network_latency` | lee | ✅ Latencia · «cuál es mi ping» | Latency recorded while «Señal» was open: to the router (local network) and to Internet (speed.cloudflare.com), with average, jitter, best, worst and… |
+| `network_latency` | lee | ✅ Latencia · «cuál es mi ping» | Latency recorded while «Señal» or «Latencia de red» was open: to the router (local network), to Internet (speed.cloudflare.com) and to the hosts the… |
 | `network_latency_test` | escribe | ✅ Medir latencia · «mide la latencia» | Measures latency now: [count] rounds to the router and to speed.cloudflare.com (a few KB of data). |
 | `network_signal` | lee | ✅ Señal del Wi‑Fi · «qué tal mi señal» | The connected Wi‑Fi's signal now (dBm, band and channel width, link speed down/up) with its readings of the last minutes (taken every ~2 s while… |
 | `network_speed_history` | lee | ✅ Pruebas anteriores · «mis pruebas de velocidad» | The speed tests made, newest first: download and upload in Mbps, ping and jitter in ms, and what the connection is good for. |
