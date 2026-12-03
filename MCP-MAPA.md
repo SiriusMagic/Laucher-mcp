@@ -22,7 +22,7 @@ herramienta no tiene intención. La lista de funciones sin herramienta se escrib
 | Reloj | 6 | 3 | 6 | 0 |
 | Calendario | 6 | 3 | 6 | 0 |
 | Inicio | 7 | 3 | 7 | 0 |
-| Grabadora | 4 | 2 | 4 | 0 |
+| Grabadora | 6 | 3 | 6 | 0 |
 | QR | 6 | 2 | 6 | 0 |
 | Clima | 6 | 2 | 6 | 0 |
 | Redes | 9 | 2 | 9 | 0 |
@@ -78,7 +78,9 @@ token de lectura y escritura). Al hacer una, se quita de aquí: aparece sola en 
 
 Lo que **nunca** tendrá herramienta, por las reglas de cada app: hacer fotos o grabar (Cámara, Grabadora), marcar,
 contestar o colgar (Teléfono), enviar un SMS sin el toque de la persona, borrar contactos, instalar apps (Tienda, Inicio),
-abrir enlaces solo (QR), sacar notas bloqueadas o la papelera de Notas, y las contraseñas de Wi‑Fi.
+abrir enlaces solo (QR), sacar notas bloqueadas o la papelera de Notas, y las contraseñas de Wi‑Fi. «Borrar y enviar a
+Notas» (Grabadora) tampoco: enviar la transcripción a Notas sí se puede pedir (`rec_transcript` + `notes_create`), pero
+borrar una grabación solo se hace en el teléfono (no hay `rec_delete`).
 <!-- /a mano -->
 
 ## Herramientas por app
@@ -211,6 +213,8 @@ abrir enlaces solo (QR), sacar notas bloqueadas o la papelera de Notas, y las co
 | `rec_get` | lee | ✅ Detalles de grabación · «detalles de la grabación reunión» | One recording's details: file name, folder, size, date, length and its flags (seconds from the start). |
 | `rec_list` | lee | ✅ Mis grabaciones · «mis grabaciones» | The phone's recordings, newest first: id, name, date and time (phone's local time), length (seconds and h:mm:ss), size (bytes and «3,20 MB») and how… |
 | `rec_rename` | escribe | ✅ Renombrar grabación · «renombra la grabación reunión a junta» | Renames a recording (the file keeps the .m4a ending). If another one has that name, «(2)» is added. |
+| `rec_transcribe` | escribe | ✅ Transcribir grabación · «transcribe la grabación reunión» | Asks Arka to write one recording down on the phone (no internet). It takes a while: read the result later with rec_transcript. NO_ARKA if Arka is… |
+| `rec_transcript` | lee | ✅ Texto de grabación · «qué dice la grabación reunión» | The text of one recording, written by Arka on the phone (Whisper): status (NONE, WAITING, WORKING with progress 0–1, DONE, FAILED, NO_MODEL,… |
 
 ### QR (`qr_`)
 
