@@ -154,3 +154,22 @@ Cómo se conecta una app:
 - Los ajustes compartidos viven en las preferencias `familia` (fuera de copias, como todo). La captura de «Agitar para
   reportar» queda en la caché de la app (las 5 últimas) y solo sale si la persona comparte el reporte.
 
+## 12. Texto con IA a través de Arka (`transform_text`)
+Ninguna app de la familia tiene modelos, proveedores ni claves propios: piden el texto a Arka por IPC.
+
+- **Dónde:** `content://com.zirakusa.gatewayhub.text` (Arka Prueba: `com.zirakusa.gatewayhub.prueba.text`),
+  `ContentResolver.call(método, arg)`. Métodos: `transform_text` (arg = petición JSON; devuelve `response` = respuesta
+  JSON) y `cancel` (arg = `request_id`). Llamar siempre fuera del hilo principal y con tiempo límite.
+- **Quién:** permiso `ACT` y exactamente la firma de Arka, comprobados en cada llamada (Android no comprueba nada en
+  `call`). Cada `source` va unido a su paquete (`notes` → `com.zirakusa.notas`); otro paquete recibe `PERMISSION_DENIED`.
+- **Petición:** `{"action":"transform_text","request_id","source","operation","style","language","input":{"text"},
+  "instructions","options":{"preserve_meaning","preserve_quantities","preserve_units","list_marker","attempt"}}`.
+  `operation`: `improve`, `rewrite`, `organize`, `summarize`, `expand`, `correct`, `custom` (exige `instructions`).
+  `style`: `neutral`, `technical`, `colloquial`. `attempt` > 0 es «Regenerar». Texto hasta 20 000 caracteres.
+- **Respuesta:** `status`, `code`, `text`, `engine` (`rules`, `local_model` o `external_api`), `engine_name`,
+  `tracking_id`, `request_id`, `message`, `elapsed_ms`. Estados: `SUCCESS`, `NO_MODEL_AVAILABLE`, `MODEL_ERROR`,
+  `QUOTA_EXCEEDED`, `TIMEOUT`, `CANCELLED`, `INVALID_REQUEST`, `INVALID_JSON`, `PERMISSION_DENIED`.
+- **Arka elige el motor:** reglas propias → modelo local descargado → API externa configurada en Arka. Ninguna respuesta
+  sale si cambia cantidades, unidades o marcadores `{…}`, o si añade números (`TextIntegrity`).
+- **La app** muestra una vista previa y solo cambia su contenido cuando la persona acepta. Registros: solo ids,
+  operación, tamaños, estado, motor y tiempos; nunca el texto.
