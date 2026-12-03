@@ -46,6 +46,10 @@ token de lectura y escritura). Al hacer una, se quita de aquí: aparece sola en 
 | Brújula | Borrar un punto | ➖ a propósito: solo lectura por MCP; se quita en el teléfono |
 | Arka | Burbuja flotante (escuchar sin abrir la app) | ➖ a propósito: es la forma de hablarle a Lucía, no una función que otra IA deba usar; se enciende en Ajustes |
 | Arka | «Node»: mover, renombrar, añadir, activar o borrar nodos | ➖ a propósito: solo cambia el dibujo del mapa en el teléfono, no lo que Lucía hace |
+| Arka | «Rellenado» mientras carga (Limitado con tu API / Ilimitado local) | ➖ a propósito: se enciende en Ajustes; lo que rellena pasa por herramientas que ya existen (`rec_transcribe`, `metadata_fetch_lyrics`, `metadata_suggest_tags_many`) |
+| Arka | Historial de fallos y archivos `.newfuncion` | ➖ a propósito: solo dentro del teléfono (Arka y Descargas/model); lo que la persona dijo no sale por MCP |
+| Stone | Portadas que falten, en lote (para «Rellenado») | `metadata_suggest_tags_many` con `fields=cover` (ampliar en Stone; hoy solo `metadata_update` una a una) |
+| Stone Video | Subtítulos escritos con Whisper (para «Rellenado») | `<id>.transcripts` como Grabadora y su Modo MCP (Arka ya escribe SRT en `TranscribeService`) |
 | Brújula | Estado de la calibración (precisión del sensor) | `compass_calibration` |
 | Brújula | Ajustes: rumbos de 8 o 16 puntos, norte magnético o verdadero | `compass_settings` / `compass_settings_set*` |
 | Calculadora | Funciones científicas sueltas (sen, cos, tan, ln, log, x!) | `calc_scientific` (hoy solo dentro de `calc_evaluate`) |
