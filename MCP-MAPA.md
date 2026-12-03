@@ -17,7 +17,7 @@ herramienta no tiene intención. La lista de funciones sin herramienta se escrib
 | Calculadora | 17 | 2 | 17 | 0 |
 | Notas | 14 | 9 | 14 | 0 |
 | Filem | 11 | 5 | 11 | 0 |
-| Brújula | 2 | 0 | 2 | 0 |
+| Brújula | 4 | 0 | 4 | 0 |
 | Nivel | 3 | 0 | 3 | 0 |
 | Reloj | 6 | 3 | 6 | 0 |
 | Calendario | 6 | 3 | 6 | 0 |
@@ -42,10 +42,8 @@ token de lectura y escritura). Al hacer una, se quita de aquí: aparece sola en 
 
 | App | Función en la pantalla | Herramienta propuesta |
 |---|---|---|
-| Brújula | Guardar la ubicación actual como punto con nombre | `compass_point_save*` |
-| Brújula | Lista de puntos guardados | `compass_points` |
-| Brújula | Borrar un punto | `compass_point_delete*` |
-| Brújula | Mapa de nodos: distancia y rumbo entre puntos (y desde aquí) | `compass_route` |
+| Brújula | Guardar la ubicación actual como punto con nombre | ➖ a propósito: el Modo MCP de Brújula es solo de lectura (su `CLAUDE.md`); se guarda en el teléfono con un toque |
+| Brújula | Borrar un punto | ➖ a propósito: solo lectura por MCP; se quita en el teléfono |
 | Brújula | Estado de la calibración (precisión del sensor) | `compass_calibration` |
 | Brújula | Ajustes: rumbos de 8 o 16 puntos, norte magnético o verdadero | `compass_settings` / `compass_settings_set*` |
 | Calculadora | Funciones científicas sueltas (sen, cos, tan, ln, log, x!) | `calc_scientific` (hoy solo dentro de `calc_evaluate`) |
@@ -158,6 +156,8 @@ abrir enlaces solo (QR), sacar notas bloqueadas o la papelera de Notas, y las co
 |---|---|---|---|
 | `compass_heading` | lee | ✅ Dirección · «hacia dónde estoy mirando» | Where the phone points: degrees clockwise from magnetic north (and true north when the position is known), the direction's name, the sensor's… |
 | `compass_location` | lee | ✅ Dónde estoy · «dónde estoy» | The phone's latitude and longitude, decimal and in degrees-minutes-seconds, with the accuracy in metres. Fails with NO_PERMISSION if the user has… |
+| `compass_points` | lee | ✅ Mis puntos · «qué lugares tengo guardados en la brújula» | The points saved in Brújula («Mis lugares»), in order: number, name, latitude and longitude (decimal and degrees-minutes-seconds), where each sits… |
+| `compass_route` | lee | ✅ Distancia a un punto, Distancia entre puntos, Ruta de mis puntos · «la ruta de mis lugares» | Distance and direction (degrees from true north and its name) between saved points. Without arguments: the whole route through every point in the… |
 
 ### Nivel (`level_`)
 
