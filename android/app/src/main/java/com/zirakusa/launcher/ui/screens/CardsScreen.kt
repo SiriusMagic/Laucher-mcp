@@ -30,7 +30,6 @@ import com.zirakusa.launcher.data.CardStatus
 import com.zirakusa.launcher.data.Cards
 import com.zirakusa.launcher.mcp.McpMode
 import com.zirakusa.launcher.ui.HomeState
-import com.zirakusa.launcher.ui.Page
 import com.zirakusa.launcher.ui.theme.HomeColors
 
 /** «Editar esta vista»: every card of «Hoy» with its switch and arrows to order it; live or preview; your AI can do the same by MCP. */

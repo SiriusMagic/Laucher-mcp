@@ -99,7 +99,7 @@ enum class Section { MENU, HOME, DRAWER }
                     McpMode.state == RelayLink.State.CONNECTING -> stringResource(R.string.mcp_connecting)
                     else -> stringResource(R.string.mcp_offline)
                 }
-                FamiliaSettingsRows({ page = it }, FamiliaMcp(McpMode.remote, status, actions.openArka))
+                FamiliaSettingsRows({ page = it }, FamiliaMcp(McpMode.remote, status, open = actions.openArka))
             }
             Section.HOME -> Group {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
