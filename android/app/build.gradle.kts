@@ -12,11 +12,8 @@ android {
         applicationId = "com.zirakusa.launcher"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "0.10.0"
-        // Modo MCP: the same public relay as Stone, Luma, Calculadora and Notas (one device id per app). Empty = no MCP.
-        val relayUrl = (project.findProperty("inicioRelayUrl") as String?).orEmpty().trimEnd('/')
-        buildConfigField("String", "RELAY_URL", "\"$relayUrl\"")
+        versionCode = 13
+        versionName = "0.11.0"
     }
     buildFeatures { compose = true; buildConfig = true }
     buildTypes {
@@ -50,8 +47,6 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     // Same coroutines as Stone, Luma, Calculadora and Notas (the MCP handler answers with them).
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    // Modo MCP: WebSocket to the relay (same library and version as Stone, Luma, Calculadora and Notas).
-    implementation("com.squareup.okhttp3:okhttp:5.3.2")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18")
     testImplementation("androidx.compose.ui:ui-test-junit4")

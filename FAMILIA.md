@@ -41,9 +41,11 @@ Ser encontrada no enciende nada. El módulo es el prefijo de sus herramientas (`
   cualquier app de la familia con la misma firma.
 - **Historial** (`HubLog`): cada llamada (cuándo, quién, 200/401/403, «tools/call nombre», ms). Nunca argumentos ni
   respuesta. Las últimas 200, fuera de copias. Arka lo lee con `access_log` → `{"v":2,"log":[…]}`.
-- Migradas: Calculadora 0.12.0 y Stone 1.8.0 (Stone no usa el módulo `familia`: lleva una copia de `hub` en
-  `automation/ipc` y `HubSession` en `:core`). Las demás (tandas siguientes) conservan su Modo MCP con relay; Stone
-  Video, su puerto local.
+- Migradas: **todas** las apps con herramientas (Calculadora 0.12.0, Stone 1.8.0, Stone Video 0.8.0, SMS 0.6.0,
+  Teléfono 0.9.0, Reloj 0.8.0, Calendario 0.8.0, Notas 0.11.0, Clima 0.6.0, Cámara 0.8.0, QR 0.7.0, Redes 0.8.0,
+  Brújula 0.6.0, Nivel 0.6.0, Filem 0.10.0, Luma 0.12.0, Grabadora 0.7.0, Inicio 0.11.0). Stone y Stone Video no usan el
+  módulo `familia`: llevan una copia de `hub` en `automation/ipc` y `HubSession` en `:core`. Ninguna abre puertos ni usa
+  el relay; las que lo hacían borran al actualizarse el token y la clave del relay que guardaban.
 - Herramientas: nombres `<modulo>_<verbo>`, argumentos con esquema estricto (`additionalProperties: false`), errores
   con código en `structuredContent.error.code`: `BAD_ARGUMENT`, `NOT_FOUND`, `READ_ONLY`, `UNKNOWN_TOOL` y los propios.
   Las que cambian algo no se listan a un token de solo lectura (los permisos de cada IA se ponen en el hub).
@@ -62,7 +64,8 @@ Ser encontrada no enciende nada. El módulo es el prefijo de sus herramientas (`
 
 ## 5. Privacidad
 - Sin anuncios ni estadísticas. `allowBackup=false` y reglas que excluyen todo de las copias.
-- Internet solo para el Modo MCP. Nada sale del teléfono si el usuario no lo activa en Arka.
+- Sin permiso de internet salvo lo propio de la app (Clima: Open‑Meteo; Redes: prueba de velocidad y latencia;
+  Calculadora: tasa de cambio). Nada sale hacia Arka si la persona no enciende la conexión IPC de esa app.
 
 ## 6. Versiones
 - `versionCode` y `versionName` suben juntos; el APK firmado se copia a `android/<App>-<versión>.apk` (se borra el
@@ -149,7 +152,7 @@ cada app con `python3 tools/sync_familia.py` (`--check` dice cuáles están desa
 | Personalización › **Temas y personalización** | Página propia: vista previa, el tema de la app (`ThemeChoices`), su acento más **«Mío»** (paleta y mezclador de Stone, `AccentChoices`), **tamaño de letra**, icono y «Restablecer personalización» (`LookPage`). |
 | Personalización › **Pantalla inmersiva** | Oculta las barras del sistema en toda la app (apagada de fábrica). |
 | Personalización › **Idioma** | Los idiomas que la app trae completos (es y en; Calculadora, los seis). `Languages.wrap` en `attachBaseContext`. |
-| Sistema › **Modo MCP** | Estado y abre Arka (§3). Tienda no lo tiene. |
+| Sistema › **Conexión IPC con Gateway Hub** | Interruptor, «Ir al Hub» y últimas llamadas (§3). Tienda no lo tiene. |
 | Ayuda › **Opiniones y sugerencias** | Formulario de Stone (reportar, sugerir, opinar, capturas) y **Agitar para reportar** (encendido de fábrica; abre «Reportar error» con la captura). Nada se envía solo. |
 | Ayuda › **Sobre \<App\>** | Icono, versión, Calificarnos (GitHub), privacidad (el texto de la app + el común), términos y licencias. |
 

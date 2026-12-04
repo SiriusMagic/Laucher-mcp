@@ -8,7 +8,7 @@ Carpeta = package (`android/app/src/main/java/com/zirakusa/launcher/`):
 | `ui/` | `HomeState` (único dueño del estado: apps, dock, ocultas, búsqueda, menú de una app, reloj, próxima alarma y ajustes) y `LauncherApp` (inicio, cajón o ajustes, con el menú encima; `AppActions`). |
 | `ui/screens/` | `WidgetsHome` (diseño «Widgets», el de fábrica: reloj de agujas, botones redondos, fecha, próxima alarma, dock redondo y «Buscar»), `HomeScreen` (gestos y menú; diseño «Clásico»: reloj, fecha y próxima alarma; familia; «Buscar apps»; dock; deslizar arriba; mantener pulsado: fondo y Ajustes), `DrawerScreen` (buscar, Recientes, Familia, todas e índice A-Z), `ListHome` (diseño «Lista» y `AlphabetBar`), `FeedScreen` («Hoy» con ⋯ y vista previa), `CardsScreen` (Editar esta vista), `WelcomeScreen` (bienvenida), `AppIcon` (`AppImage` con icono o letra, `AppCell`, `AppMenu`), `SettingsScreen` (categorías con icono y sus páginas; Apps ocultas) (igual que en las apps hermanas), `SettingsParts` y `Chrome`. Solo pintan y avisan. |
 | `ui/theme/` | `Theme`: `ThemeMode`, `Accent` (rojo de fábrica…) y `HomeColors`. |
-| `mcp/` | Modo MCP, controlado por Arka (`HubLink`: `link`, `connect`, `disconnect`, `status`, `tool`): `Tokens` (`ini_…`), `SecretBox`, `LauncherTools` (`launcher_apps`, `launcher_dock`; con escritura `launcher_dock_add`, `launcher_dock_remove`; a través de `LauncherData`), `McpHandler`, `RelayLink`, `McpMode` (`LiveData`) y `HubLink` (módulo `launcher_`). |
+| `mcp/` | Herramientas para Arka por IPC firmado (`HubLinkProvider` sobre `familia` › hub, `FAMILIA.md` §3; `McpMode` las responde): `Tokens` (`ini_…`), `LauncherTools` (`launcher_apps`, `launcher_dock`; con escritura `launcher_dock_add`, `launcher_dock_remove`; a través de `LauncherData`), `McpHandler`, `McpMode` (`LiveData`) y `HubLinkProvider` (módulo `launcher_`). |
 | `Platform.kt` | `PhoneApps`: apps con entrada de launcher y su módulo de familia (meta-data de Gateway Hub), iconos en caché, intents (abrir, información, desinstalar), primer dock (teléfono, mensajes, cámara, navegador), resúmenes de familia (`summaries`), próxima alarma del sistema y abrir Reloj o Calendario. |
 | `MainActivity.kt` | La pantalla de inicio (`HOME`): lee las apps (y otra vez al instalar o quitar una), botón de inicio vuelve al inicio, pantalla de inicio predeterminada (`RoleManager`), fondo e «Ir al Hub». |
 
@@ -22,7 +22,7 @@ Reglas:
 
 ## Ajustes compartidos (módulo `familia/`)
 `android/familia` trae los Ajustes que toda la familia copia de Stone: Temas y personalización (`LookPage`: vista previa,
-tema, acento con «Mío», tamaño de letra, icono), Pantalla inmersiva, Idioma, Modo MCP, Opiniones y sugerencias (con
+tema, acento con «Mío», tamaño de letra, icono), Pantalla inmersiva, Idioma, Conexión IPC con Gateway Hub, Opiniones y sugerencias (con
 «Agitar para reportar» y captura) y «Sobre Inicio». El tema de la app lo envuelve con `FamiliaHost` y le pasa sus colores;
 Ajustes pinta `FamiliaSettingsRows` y abre `FamiliaPageScreen`. **El original vive aquí**: cada cambio se hace en
 `android/familia` y se copia a todas las apps con `python3 tools/sync_familia.py` (`--check` dice cuáles están

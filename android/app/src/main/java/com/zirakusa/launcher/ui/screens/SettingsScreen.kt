@@ -1,6 +1,7 @@
 package com.zirakusa.launcher.ui.screens
 
 import androidx.compose.foundation.background
+import com.zirakusa.familia.hub.HubIpc
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -43,8 +44,6 @@ import androidx.compose.ui.unit.sp
 import com.zirakusa.launcher.R
 import com.zirakusa.launcher.data.HomeStyle
 import com.zirakusa.launcher.data.Settings
-import com.zirakusa.launcher.mcp.McpMode
-import com.zirakusa.launcher.mcp.RelayLink
 import com.zirakusa.launcher.ui.AppActions
 import com.zirakusa.launcher.ui.HomeState
 import com.zirakusa.launcher.ui.Page
@@ -93,13 +92,8 @@ enum class Section { MENU, HOME, DRAWER }
                 Category(Icons.Outlined.PhoneAndroid, Color(0xFFB57BEE), R.string.home_screen, R.string.cat_home_hint) { state.section = Section.HOME }
                 Category(Icons.Outlined.Apps, Color(0xFFF59E42), R.string.drawer, R.string.cat_drawer_hint) { state.section = Section.DRAWER }
                 Category(Icons.Outlined.Dashboard, Color(0xFFEB4D3D), R.string.cat_today, R.string.cat_today_hint) { state.editCards(Page.SETTINGS) }
-                val status = when {
-                    !McpMode.remote -> stringResource(R.string.mcp_status_off)
-                    McpMode.state == RelayLink.State.ONLINE -> stringResource(R.string.mcp_online)
-                    McpMode.state == RelayLink.State.CONNECTING -> stringResource(R.string.mcp_connecting)
-                    else -> stringResource(R.string.mcp_offline)
-                }
-                FamiliaSettingsRows({ page = it }, FamiliaMcp(McpMode.remote, status, open = actions.openArka))
+                val status = stringResource(if (HubIpc.enabled) com.zirakusa.familia.R.string.familia_hub_status_on else R.string.mcp_status_off)
+                FamiliaSettingsRows({ page = it }, FamiliaMcp(HubIpc.enabled, status, ipc = true) { page = FamiliaPage.HUB })
             }
             Section.HOME -> Group {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

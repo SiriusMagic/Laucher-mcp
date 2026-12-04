@@ -5,7 +5,6 @@ import com.zirakusa.launcher.data.Cards
 import com.zirakusa.launcher.data.FamilyCard
 import com.zirakusa.launcher.data.Slot
 import com.zirakusa.launcher.mcp.Access
-import com.zirakusa.launcher.mcp.HubLink
 import com.zirakusa.launcher.mcp.LauncherData
 import com.zirakusa.launcher.mcp.McpHandler
 import com.zirakusa.launcher.mcp.Token
@@ -97,18 +96,12 @@ class McpTest {
         assertEquals(1, data.current.size)
     }
 
-    @Test fun wrongAndPausedTokensAndHubLink() = runBlocking {
+    @Test fun wrongAndPausedTokensAreRefused() = runBlocking {
         val body = """{"jsonrpc":"2.0","id":1,"method":"tools/list"}"""
         assertEquals(401, handler.handle("POST", "/mcp", mapOf("Authorization" to "Bearer wrong_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"), emptyMap(), body).status)
         assertEquals(401, handler.handle("POST", "/mcp", mapOf("Authorization" to "Bearer ini_wrong"), emptyMap(), body).status)
         assertEquals(200, handler.handle("POST", "/mcp", emptyMap(), mapOf("token" to reader.secret), body).status)
         assertTrue(Token.secret().startsWith("ini_"))
-        assertEquals("NOT_SAME_DEVELOPER", HubLink.answer(false).getString("error"))
-        assertEquals("REDIRECT_OFF", HubLink.answer(true).getString("error"))
-        assertEquals("NOT_SAME_DEVELOPER", HubLink.connect(false).getString("error"))
-        assertEquals("NOT_SAME_DEVELOPER", HubLink.tool(false, "{}").getString("error"))
-        // Only the same developer (Arka) may connect, disconnect, read the status or run a tool.
-        listOf(HubLink.disconnect(false), HubLink.status(false)).forEach { assertEquals("NOT_SAME_DEVELOPER", it.getString("error")) }
     }
 
     @Test fun arrangesToday() {
@@ -127,29 +120,21 @@ class McpTest {
         assertTrue(data.layout.first { it.id == "clock" }.visible)
     }
 
-    /** Lucía runs a tool on the phone through the same handler, with or without the public link; Arka turns that on and off. */
-    @Test fun luciaRunsToolsOnThePhone() {
-        val relay = com.zirakusa.launcher.mcp.McpMode.relayUrl
-        com.zirakusa.launcher.mcp.McpMode.relayUrl = ""                                             // no relay in tests
-        com.zirakusa.launcher.mcp.McpMode.load(org.robolectric.RuntimeEnvironment.getApplication())
-        com.zirakusa.launcher.mcp.McpMode.turnRemote(false)
+    /** Arka runs the tools through the signed IPC door (`familia` › hub): only Arka, only with the switch on, no public link. */
+    @Test fun arkaRunsToolsOverIpc() {
+        val context = org.robolectric.RuntimeEnvironment.getApplication()
+        com.zirakusa.launcher.mcp.McpMode.load(context)
         val list = JSONObject(com.zirakusa.launcher.mcp.McpMode.local("""{"jsonrpc":"2.0","id":1,"method":"tools/list"}""")!!)
         assertTrue(list.getJSONObject("result").getJSONArray("tools").length() > 0)
-        val viaProvider = JSONObject(HubLink.tool(true, """{"jsonrpc":"2.0","id":2,"method":"tools/list"}""").getString("response"))
-        assertEquals(2, viaProvider.getInt("id"))
-        assertEquals("BAD_REQUEST", HubLink.tool(true, "").getString("error"))
-        assertEquals("NOT_SAME_DEVELOPER", HubLink.tool(false, "{}").getString("error"))
-        assertTrue(HubLink.status(true).containsKey("remote"))
-        HubLink.connect(true); assertTrue(com.zirakusa.launcher.mcp.McpMode.remote)                 // Arka › «Activar MCP»
-        assertFalse(HubLink.disconnect(true).getBoolean("remote")); assertFalse(com.zirakusa.launcher.mcp.McpMode.remote)
-        com.zirakusa.launcher.mcp.McpMode.relayUrl = relay                                          // as the other tests expect
-    }
-
-    /** The hub's token from before Arka took over is kept, so the hub's link keeps working. */
-    @Test fun theOldHubTokenIsKept() {
-        val old = """[{"id":"a","secret":"${"l".repeat(44)}","kind":"llm"},{"id":"b","secret":"${"h".repeat(44)}","kind":"redirect"}]"""
-        assertEquals("h".repeat(44), com.zirakusa.launcher.mcp.Legacy.redirectSecret(old))
-        assertEquals(null, com.zirakusa.launcher.mcp.Legacy.redirectSecret("[]"))
-        assertEquals(null, com.zirakusa.launcher.mcp.Legacy.redirectSecret(""))
+        com.zirakusa.familia.hub.HubIpc.load(context)
+        fun ask(method: String, arka: Boolean = true) = com.zirakusa.familia.hub.HubIpc.answer(method,
+            android.os.Bundle().apply { putString("request", """{"jsonrpc":"2.0","id":2,"method":"tools/list"}""") }, arka, "com.zirakusa.gatewayhub", run = { com.zirakusa.launcher.mcp.McpMode.local(it) })
+        com.zirakusa.familia.hub.HubIpc.enable(false)
+        assertEquals("NOT_SAME_DEVELOPER", ask("tool", arka = false).getString("error"))
+        assertEquals("IPC_OFF", ask("tool").getString("error"))
+        com.zirakusa.familia.hub.HubIpc.enable(true)
+        assertEquals(2, JSONObject(ask("tool").getString("response")!!).getInt("id"))
+        assertEquals("IPC_ONLY", ask("link").getString("error"))
+        com.zirakusa.familia.hub.HubIpc.enable(false)
     }
 }

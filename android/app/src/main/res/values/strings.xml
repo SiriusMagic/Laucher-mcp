@@ -49,9 +49,6 @@
     <string name="wallpaper_change">Cambiar fondo de pantalla</string>
     <string name="privacy_text">Inicio no tiene anuncios ni estadísticas. Solo lee la lista de apps que se pueden abrir; el dock y las apps ocultas se guardan en este teléfono, fuera de las copias en la nube. Solo si activas el Modo MCP, la IA que conectes con un token puede ver esa lista y, si el token es de lectura y escritura, cambiar el dock a través del relay. Nunca abre ni desinstala apps por su cuenta.</string>
     <string name="mcp_title">Modo MCP</string>
-    <string name="mcp_online">Conectado a internet</string>
-    <string name="mcp_connecting">Conectando…</string>
-    <string name="mcp_offline">Sin conexión</string>
     <string name="hub_link_permission">Vincular con Gateway Hub</string>
     <string name="mcp_status_off">Apagado</string>
     <string name="today_page">Hoy</string>

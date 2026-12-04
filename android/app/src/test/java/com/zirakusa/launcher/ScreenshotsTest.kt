@@ -98,7 +98,7 @@ class ScreenshotsTest {
     @Test fun settingsHiddenMcpAndLight() {
         show()
         state.page = Page.SETTINGS
-        compose.onNodeWithText("Modo MCP").assertExists()
+        compose.onNodeWithText("Conexión IPC con Gateway Hub").assertExists()
         shot("settings-menu")
         compose.onNodeWithText("Cajón de apps").performClick()
         compose.onNodeWithText("5").performClick()

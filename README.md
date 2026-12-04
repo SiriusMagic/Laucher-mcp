@@ -19,12 +19,12 @@ reúne, sabe cuáles hablan MCP, y tu IA puede ver tus apps y ordenar el dock.
 - **Mantener pulsada una app:** añadir o quitar del dock, ocultar, información y desinstalar (con la pregunta de
   Android).
 - **Ajustes:** pantalla de inicio predeterminada, reloj y fecha, fondo del teléfono, apps por fila, familia primero,
-  apps ocultas, **Modo MCP**, Temas, privacidad y versión.
-- **Modo MCP:** `launcher_apps`, `launcher_today`, `launcher_cards` y `launcher_dock`; con token de lectura y escritura, `launcher_card_set`,
+  apps ocultas, **Conexión IPC con Gateway Hub**, Temas, privacidad y versión.
+- **Herramientas para Arka (IPC firmado):** `launcher_apps`, `launcher_today`, `launcher_cards` y `launcher_dock`; con acceso de escritura, `launcher_card_set`,
   `launcher_dock_add` y `launcher_dock_remove`. Nunca abre ni desinstala apps. Módulo `launcher_` en Gateway Hub.
-- Sin anuncios ni estadísticas; sin `QUERY_ALL_PACKAGES`; internet solo para el Modo MCP (apagado de fábrica).
+- Sin anuncios ni estadísticas; sin `QUERY_ALL_PACKAGES`; sin permiso de internet.
 
-APK: [`android/Inicio-0.5.0.apk`](android/Inicio-0.5.0.apk) (`com.zirakusa.launcher`). Tras instalar, pulsa el botón
+APK: [`android/Inicio-0.11.0.apk`](android/Inicio-0.11.0.apk) (`com.zirakusa.launcher`). Tras instalar, pulsa el botón
 de inicio y elige **Inicio**, o ve a Ajustes › Pantalla de inicio predeterminada.
 
 El contrato común de la familia está en [`FAMILIA.md`](FAMILIA.md).

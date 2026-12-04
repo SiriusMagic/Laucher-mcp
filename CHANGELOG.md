@@ -1,3 +1,13 @@
+# Inicio 0.11.0: conexión IPC con Gateway Hub
+
+- **Sin Modo MCP, relay ni tokens:** las herramientas de Inicio solo llegan a **Arka (Gateway Hub)** por IPC nativo de
+  Android firmado (`FAMILIA.md` §3): solo el paquete oficial de Arka con la misma firma, cada petición firmada con
+  HMAC-SHA256 por sesión y sin puertos ni enlace público.
+- **Ajustes › «Conexión IPC con Gateway Hub»:** un interruptor (apagado de fábrica), «Ir al Hub» y las últimas llamadas
+  (cuándo, qué herramienta, resultado; nunca argumentos ni respuestas). Si Arka deja de llegar a Inicio, enciéndelo.
+- Se borran del teléfono el token y la clave del relay que guardaba la versión anterior.
+- **Sin permiso de internet:** Inicio ya no lo necesita.
+
 # Inicio 0.10.0
 
 - **Mapa MCP de la familia** (`MCP-MAPA.md`, generado con `python3 tools/mcp_map.py`): cada app con sus herramientas,

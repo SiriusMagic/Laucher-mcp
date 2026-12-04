@@ -1,6 +1,7 @@
 package com.zirakusa.launcher.ui.screens
 
 import androidx.compose.foundation.background
+import com.zirakusa.familia.hub.HubIpc
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,7 +29,6 @@ import com.zirakusa.launcher.R
 import com.zirakusa.launcher.data.CardKind
 import com.zirakusa.launcher.data.CardStatus
 import com.zirakusa.launcher.data.Cards
-import com.zirakusa.launcher.mcp.McpMode
 import com.zirakusa.launcher.ui.HomeState
 import com.zirakusa.launcher.ui.theme.HomeColors
 
@@ -59,6 +59,6 @@ import com.zirakusa.launcher.ui.theme.HomeColors
         }
     }
     Group(Modifier.padding(vertical = 12.dp)) {
-        Item(stringResource(R.string.mcp_title), stringResource(if (McpMode.remote) R.string.mcp_cards_on else R.string.mcp_cards_off), onClick = openArka)
+        Item(stringResource(R.string.mcp_title), stringResource(if (HubIpc.enabled) R.string.mcp_cards_on else R.string.mcp_cards_off), onClick = openArka)
     }
 }

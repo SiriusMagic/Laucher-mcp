@@ -1,6 +1,4 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Modo MCP through the relay, only when the user turns it on (off by default). -->
-    <uses-permission android:name="android.permission.INTERNET" />
     <!-- «Desinstalar» in an app's menu opens the phone's own uninstall question. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- «Redireccionar a Hub»: only apps signed with the same key (Gateway Hub) get this permission. -->

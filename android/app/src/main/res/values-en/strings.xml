@@ -49,9 +49,6 @@
     <string name="wallpaper_change">Change wallpaper</string>
     <string name="privacy_text">Inicio has no ads or analytics. It only reads the list of apps that can be opened; the dock and hidden apps are kept on this phone, out of cloud backups. Only if you turn on MCP Mode can the AI you connect with a token see that list and, with a read-and-write token, change the dock through the relay. It never opens or uninstalls apps by itself.</string>
     <string name="mcp_title">MCP mode</string>
-    <string name="mcp_online">Connected to the internet</string>
-    <string name="mcp_connecting">Connecting…</string>
-    <string name="mcp_offline">Offline</string>
     <string name="hub_link_permission">Link with Gateway Hub</string>
     <string name="mcp_status_off">Off</string>
     <string name="today_page">Today</string>
