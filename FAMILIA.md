@@ -22,25 +22,26 @@ En la actividad principal:
 ```
 Ser encontrada no enciende nada. El módulo es el prefijo de sus herramientas (`clock_`, `calendar_`, `launcher_`…).
 
-## 3. Modo MCP (lo controla Arka)
-- Ninguna app tiene pantalla propia de Modo MCP: **Arka › MCP** lo **activa** (todas o una a una), lo **permite en
-  local** (Lucía y las reglas de sentimiento usan las herramientas en el teléfono, sin internet) y **crea los tokens**
-  de cada IA (Agentes del hub). En Ajustes de cada app, «Modo MCP» solo muestra el estado y abre Arka.
-- Canal con firma `content://${applicationId}.hublink` (permiso `com.zirakusa.gatewayhub.permission.LINK` y
-  `checkSignatures` en el proveedor): `link` (el enlace del hub, solo con el enlace público encendido), `connect` /
-  `disconnect` (enciende o apaga el enlace público; el toque en Arka es el consentimiento), `status` (`remote`,
-  `state`) y `tool` (una petición JSON-RPC para Lucía, en el teléfono).
-- **Historial de accesos** (`mcp/AccessLog.kt`): cada petición por el relay (dirección que vio Cloudflare, respuesta,
-  «tools/call nombre») y cada llamada de otra app al canal (`phone`, el id de la app; 403 si no es de la familia). Nunca
-  el token, los argumentos ni la respuesta. Las últimas 200, en el teléfono (`mcp_access`, fuera de copias). Solo Arka
-  lo lee, por el canal con firma: `access_log` → `{"v":1,"log":[{at,via,from,status,what}]}`; lo muestra en
-  Arka › MCP › Puertos y avisa si una dirección insiste. No es herramienta MCP a propósito: quien entra no debe leerlo.
-- **Puertos:** ninguna app abre uno, salvo Stone (8765) y Stone Video (8766), solo en 127.0.0.1. Con «Redireccionar a
-  Hub» encendido, esos puertos solo responden al relay (el hub); una petición directa recibe 403 «solo Hub» y se anota.
-- Apagado de fábrica. Mismo relay público de Stone (WebSocket saliente, solo https/wss); un id de dispositivo por app.
-- Un solo token por app, el de Arka: prefijo propio de 3 letras + 256 bits, cifrado con el Keystore (`SecretBox`). Al
-  actualizar se conserva el de «Redireccionar a Hub» (el enlace del hub sigue valiendo); los LLM/Hub de antes se borran.
-- `McpHandler`: JSON-RPC (Streamable HTTP), token comparado en tiempo constante, 120 peticiones por minuto, 1 MiB máx.
+## 3. Gateway único: Conexión IPC con Gateway Hub
+- **Arka es la única puerta hacia fuera.** Las apps no abren puertos, no tienen relay, enlace público ni tokens: sus
+  herramientas solo llegan a Arka por **IPC nativo de Android**. Lo externo (un túnel o un cliente en el PC) entra por el
+  puente MCP de Arka (`127.0.0.1:8765`, apagado de fábrica, con token Bearer) y Arka lo reparte por IPC.
+- Todo vive en el módulo `familia` › `hub` (nunca se copia a mano): `HubIpcProvider` (el proveedor de cada app; la app
+  solo implementa `run(request)`), `HubIpc` (interruptor y reglas), `HubSession` (firma) y `HubLog` (historial).
+  Página compartida `FamiliaPage.HUB` «Conexión IPC con Gateway Hub»: un interruptor, el indicador de seguridad, «Ir al
+  Hub» y la actividad reciente. En Ajustes, `FamiliaMcp(…, ipc = true)`.
+- Cerraduras del canal de herramientas `content://${applicationId}.hublink`, todas necesarias: permiso
+  `com.zirakusa.gatewayhub.permission.LINK` (`signature`); quien llama es **el paquete oficial de Arka**
+  (`HubIpc.ARKA`) con la misma firma; el interruptor de la app (apagado de fábrica; `connect` desde Arka lo enciende,
+  el toque allí es el consentimiento); y, desde que Arka abre sesión (`handshake` con 32 bytes aleatorios, solo en
+  memoria), cada `tool` lleva `nonce`, `at` y `mac` = HMAC-SHA256 y la respuesta vuelve firmada. MAC mala → `BAD_MAC`,
+  más de 60 s → `STALE`, nonce repetido → `REPLAY`, sin sesión tras reiniciar → `NO_SESSION` (Arka abre otra).
+- Métodos: `status` (`ipc`, `remote`, `session`), `connect`, `disconnect`, `handshake`, `tool`, `access_log`; `link`
+  responde `IPC_ONLY`. Otros canales con firma entre apps (la bandeja de Notas, Reloj→Filem…) siguen abiertos a
+  cualquier app de la familia con la misma firma.
+- **Historial** (`HubLog`): cada llamada (cuándo, quién, 200/401/403, «tools/call nombre», ms). Nunca argumentos ni
+  respuesta. Las últimas 200, fuera de copias. Arka lo lee con `access_log` → `{"v":2,"log":[…]}`.
+- Apps aún sin migrar (tandas siguientes) conservan su Modo MCP con relay; Stone y Stone Video, su puerto local.
 - Herramientas: nombres `<modulo>_<verbo>`, argumentos con esquema estricto (`additionalProperties: false`), errores
   con código en `structuredContent.error.code`: `BAD_ARGUMENT`, `NOT_FOUND`, `READ_ONLY`, `UNKNOWN_TOOL` y los propios.
   Las que cambian algo no se listan a un token de solo lectura (los permisos de cada IA se ponen en el hub).
