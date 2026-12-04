@@ -41,7 +41,9 @@ Ser encontrada no enciende nada. El módulo es el prefijo de sus herramientas (`
   cualquier app de la familia con la misma firma.
 - **Historial** (`HubLog`): cada llamada (cuándo, quién, 200/401/403, «tools/call nombre», ms). Nunca argumentos ni
   respuesta. Las últimas 200, fuera de copias. Arka lo lee con `access_log` → `{"v":2,"log":[…]}`.
-- Apps aún sin migrar (tandas siguientes) conservan su Modo MCP con relay; Stone y Stone Video, su puerto local.
+- Migradas: Calculadora 0.12.0 y Stone 1.8.0 (Stone no usa el módulo `familia`: lleva una copia de `hub` en
+  `automation/ipc` y `HubSession` en `:core`). Las demás (tandas siguientes) conservan su Modo MCP con relay; Stone
+  Video, su puerto local.
 - Herramientas: nombres `<modulo>_<verbo>`, argumentos con esquema estricto (`additionalProperties: false`), errores
   con código en `structuredContent.error.code`: `BAD_ARGUMENT`, `NOT_FOUND`, `READ_ONLY`, `UNKNOWN_TOOL` y los propios.
   Las que cambian algo no se listan a un token de solo lectura (los permisos de cada IA se ponen en el hub).
