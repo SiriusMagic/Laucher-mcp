@@ -14,7 +14,7 @@ herramienta no tiene intención. La lista de funciones sin herramienta se escrib
 | App | Herramientas | Escriben | Cubiertas (✅ 🔸 ➖) | Faltan (❌) |
 |---|---|---|---|---|
 | Luma | 7 | 1 | 7 | 0 |
-| Calculadora | 17 | 2 | 17 | 0 |
+| Calculadora | 21 | 3 | 21 | 0 |
 | Notas | 14 | 9 | 14 | 0 |
 | Filem | 11 | 5 | 11 | 0 |
 | Brújula | 4 | 0 | 4 | 0 |
@@ -63,6 +63,7 @@ token de lectura y escritura). Al hacer una, se quita de aquí: aparece sola en 
 | Arka | Harness › «MCP para el modelo local» y «MCP para la API»: los chats Modelo y API usan las herramientas de la familia (leer al momento, cambiar con «Confirmar») | ➖ a propósito: son los permisos de los propios chats; ninguna IA de fuera debe encenderlos ni apagarlos (el de la API envía datos fuera del teléfono) |
 | Arka | Menú lateral sin «Configuración» repetida (queda el engranaje de abajo) | ➖ a propósito: solo cambia la pantalla |
 | Arka | Menú lateral solo con Chat; Reconocimiento de intenciones, Carpeta de modelos y Apps del ecosistema desde Configuración; Puertos como sección propia de Configuración | ➖ a propósito: solo reordena la pantalla; «revisa la seguridad» ya la abre por voz (la intención `SECURITY` existente) |
+| Calculadora | Metros de cable por peso › «Guardar en el historial», «Copiar», «Enviar a Notas» y borrar una medición o un cable | ➖ a propósito: son toques de la persona sobre su medición; la IA ya calcula (`calc_cable_meters`), lee (`calc_cable_history`) y, si quiere, anota en Notas con `notes_create` |
 | Redes | Latencia de red › «Agregar nuevo» host, «Editar lista» (quitar, ordenar) | ➖ a propósito: la IA nunca manda una dirección a Redes (su `CLAUDE.md`); solo la persona escribe hosts en el teléfono. `network_latency` lee sus resultados |
 | Redes | Hoja «Probando velocidad de Internet…» (gráfico en vivo, ✕ para detener) | ➖ a propósito: es cómo se ve `network_speed_test` en la pantalla; sus resultados ya salen por `network_speed_history` |
 | Todas | Historial de accesos del Modo MCP (quién intentó entrar) | ➖ a propósito: sale solo a Arka por el canal con firma (`access_log`, `FAMILIA.md` §3); quien entra por MCP no debe poder leerlo |
@@ -125,6 +126,10 @@ borrar una grabación solo se hace en el teléfono (no hay `rec_delete`).
 | Herramienta | Tipo | Intención en Arka | Qué hace |
 |---|---|---|---|
 | `calc_add` | lee | 🔸 Lucía lo hace por su cuenta · «suma dos más dos» | Add numbers. |
+| `calc_cable_history` | lee | ✅ Mediciones de cable · «historial de mediciones de cable» | The saved cable measurements, newest first: date, cable, weight, tare and metres. |
+| `calc_cable_meters` | lee | ✅ Metros de cable por peso · «cuántos metros hay en 8 libras de cable Incablable» | Profesiones › Electricidad: how many metres of cable a roll has from its weight: (weight − tare) ÷ weight per metre. Use a saved cable (brand,… |
+| `calc_cable_profile_save` | escribe | ✅ Guardar cable · «guarda el cable Incablable de 1 libra por metro» | Save a cable (brand and model/gauge) with its weight per metre, or calibrate it from a sample: sample_m metres weigh sample_weight. The same brand… |
+| `calc_cable_profiles` | lee | ✅ Cables guardados · «qué cables tengo guardados» | The saved cables (brand, model/gauge, weight per metre and unit) for calc_cable_meters. |
 | `calc_convert_currency` | lee | ✅ Cambio de moneda · «convierte 20 dolares a euros» | Convert money with the latest saved exchange rates (refreshed if older than a day). |
 | `calc_convert_units` | lee | ✅ Convertir unidades · «convierte 5 kilómetros a millas» | Convert units: LENGTH, MASS, TEMPERATURE, AREA, VOLUME, SPEED, DATA, TIME (see calc_units). |
 | `calc_currencies` | lee | ✅ Monedas · «qué monedas puedo convertir» | Currency codes available for calc_convert_currency and when the rates were updated. |
